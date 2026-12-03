@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="page">
+        <header class="hero">
+            <span class="badge">{{ environment }}</span>
+            <h1>{{ app_name }}</h1>
+            <p class="subtitle">A simple interface for normal and streaming AI responses.</p>
+        </header>
+
+        <section class="card" aria-label="Chat interface">
+            <label for="apiKey">API key</label>
+            <input id="apiKey" type="password" placeholder="Enter your API key" autocomplete="off">
+
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" placeholder="Ask a question..."></textarea>
+
+            <div class="button-row">
+                <button id="normalButton" type="button">Send</button>
+                <button id="streamButton" class="secondary" type="button">Stream</button>
+            </div>
+
+            <section class="result-box" aria-live="polite">
+                <div class="result-heading">
+                    <h2>Response</h2>
+                    <span id="status">Ready</span>
+                </div>
+                <p id="output">Your response will appear here.</p>
+            </section>
+        </section>
+
+        <section class="concepts">
+            <h2>Endpoints</h2>
+            <div class="concept-grid">
+                <article>
+                    <h3>Send</h3>
+                    <p>Receives one complete response from the chat API.</p>
+                </article>
+                <article>
+                    <h3>Stream</h3>
+                    <p>Displays response text as it arrives.</p>
+                </article>
+                <article>
+                    <h3>Protected</h3>
+                    <p>Requests are authenticated using your API key.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
